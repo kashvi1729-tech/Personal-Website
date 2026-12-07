@@ -104,6 +104,89 @@
     height:600px;
     display:block;
   }
+
+  /* ---------- Updates timeline ---------- */
+  .updates{margin-top:72px;}
+  .updates h2{
+    font-weight:normal;
+    font-size:2rem;
+    margin-bottom:36px;
+    text-align:center;
+  }
+  .timeline{
+    border-left:1px solid var(--hairline);
+    padding-left:36px;
+    margin-left:8px;
+  }
+  .update{position:relative;margin-bottom:64px;}
+  .update:last-child{margin-bottom:0;}
+  .update::before{
+    content:'';
+    position:absolute;
+    left:-42px;
+    top:6px;
+    width:11px;height:11px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 0 4px var(--void);
+  }
+  .update-date{color:var(--cyan);font-size:1.15rem;margin-bottom:14px;}
+  .update-body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    align-items:start;
+  }
+  .update-text p{
+    font-size:1.15rem;
+    line-height:1.6;
+    color:var(--paper);
+    margin-bottom:14px;
+  }
+  .carousel{
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+    background:var(--void-soft);
+  }
+  .c-track{display:flex;transition:transform .45s ease;}
+  .c-track img{
+    flex:0 0 100%;
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    display:block;
+  }
+  .c-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:42px;height:42px;
+    border:0;
+    border-radius:50%;
+    background:rgba(29,31,36,.75);
+    color:var(--paper);
+    font-size:1.5rem;
+    line-height:1;
+    cursor:pointer;
+    transition:background .2s, color .2s;
+  }
+  .c-btn:hover{background:var(--buy);color:#fff;}
+  .c-prev{left:12px;}
+  .c-next{right:12px;}
+  .c-count{
+    position:absolute;
+    bottom:12px;right:14px;
+    background:rgba(29,31,36,.75);
+    color:var(--paper);
+    font-size:.95rem;
+    padding:3px 12px;
+    border-radius:999px;
+    font-style:normal;
+  }
+  .carousel.single .c-btn,
+  .carousel.single .c-count{display:none;}
+
   @media(max-width:640px){
     header{
       padding:20px 22px;
@@ -122,6 +205,9 @@
     .stat + .stat{border-left:0;}
     .stat .label{font-size:1.25rem;}
     .stat .num{font-size:1.8rem;}
+    .update-body{grid-template-columns:1fr;}
+    .timeline{padding-left:24px;}
+    .update::before{left:-30px;}
   }
 </style>
 </head>
@@ -147,6 +233,74 @@
   <div class="fp-wrap">
     <iframe allowfullscreen="allowfullscreen" allow="autoplay; fullscreen; clipboard-write" scrolling="no" class="fp-iframe" src="https://heyzine.com/flip-book/ae6923ff2a.html" style="border: 0px; width: 100%; height: 600px;" spellcheck="false"></iframe>
   </div>
+
+  <section class="updates">
+    <h2>Updates</h2>
+    <div class="timeline">
+
+      <!-- UPDATE 1 -->
+      <article class="update">
+        <div class="update-date">Month YYYY</div>
+        <div class="update-body">
+          <div class="carousel">
+            <div class="c-track">
+              <img src="images/update1-1.jpg" alt="Presenting Triangle Squad to Sri Kartikeya Sarabhai">
+              <img src="images/update1-2.jpg" alt="">
+              <img src="images/update1-3.jpg" alt="">
+            </div>
+            <button class="c-btn c-prev" aria-label="Previous image">&lsaquo;</button>
+            <button class="c-btn c-next" aria-label="Next image">&rsaquo;</button>
+            <span class="c-count"></span>
+          </div>
+          <div class="update-text">
+            <p>Update 3 text goes here.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- UPDATE 2 -->
+      <article class="update">
+        <div class="update-date">Month YYYY</div>
+        <div class="update-body">
+          <div class="carousel">
+            <div class="c-track">
+              <img src="images/update2-1.jpg" alt="">
+              <img src="images/update2-2.jpg" alt="">
+            </div>
+            <button class="c-btn c-prev" aria-label="Previous image">&lsaquo;</button>
+            <button class="c-btn c-next" aria-label="Next image">&rsaquo;</button>
+            <span class="c-count"></span>
+          </div>
+          <div class="update-text">
+            <p>Update 2 text goes here.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- UPDATE 3 -->
+      <article class="update">
+        <div class="update-date">October 2026</div>
+        <div class="update-body">
+          <div class="carousel">
+            <div class="c-track">
+              <img src="images/update3-1.jpg" alt="">
+              <img src="images/update3-2.jpg" alt="">
+            </div>
+            <button class="c-btn c-prev" aria-label="Previous image">&lsaquo;</button>
+            <button class="c-btn c-next" aria-label="Next image">&rsaquo;</button>
+            <span class="c-count"></span>
+          </div>
+          <div class="update-text">
+            <p>I recently had the opportunity to present its final copy to Sri Kartikeya Sarabhai, Director of the Centre for Environment Education (CEE), who has generously written the book’s foreword.</p>
+            <p>The book has also received positive reviews from several esteemed mathematics professors, whose encouragement has meant a great deal to me.</p>
+            <p>I’m grateful to Mr. Sarabhai for his support and to everyone who has helped bring Triangle Squad to life. I hope it continues to show young learners that mathematics can begin with curiosity, not apprehension.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
 </main>
 
 <script>
@@ -172,6 +326,31 @@
       .catch(function () { el.textContent = 'N/A'; })
       .finally(function () { clearTimeout(timer); });
   })();
+
+  document.querySelectorAll('.carousel').forEach(function (c) {
+    var track = c.querySelector('.c-track');
+    var n = track.children.length;
+    var count = c.querySelector('.c-count');
+    var i = 0, startX = null;
+    if (n < 2) c.classList.add('single');
+
+    function show(k) {
+      i = (k + n) % n;
+      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      count.textContent = (i + 1) + ' / ' + n;
+    }
+    c.querySelector('.c-prev').addEventListener('click', function () { show(i - 1); });
+    c.querySelector('.c-next').addEventListener('click', function () { show(i + 1); });
+
+    c.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    c.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+      startX = null;
+    });
+    show(0);
+  });
 </script>
 </body>
 </html>

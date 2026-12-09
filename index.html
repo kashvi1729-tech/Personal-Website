@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>Kashvi Ruparelia</title>
 
 <meta name="description" content="Personal portfolio showcase website of Kashvi Ruparelia">
@@ -730,6 +731,35 @@
     .reveal{opacity:1;transform:none;filter:none;transition:none;}
     .cursor-dot,.cursor-ring{display:none;}
   }
+
+  /* ---------- mobile refinements ---------- */
+  html{-webkit-tap-highlight-color:transparent;}
+  @media(max-width:760px){
+    section{padding:76px 0;}
+    .section-head{margin-bottom:36px;}
+    .section-head .num{font-size:4rem;}
+    .hero{min-height:100svh;padding-top:90px;}
+    header.top nav{height:100dvh;}
+    .theme-toggle{width:44px;height:44px;}
+    .nav-toggle{width:44px;height:44px;padding:7px;}
+
+    .hero-buttons{gap:12px;}
+    .resume-btn,.readbook-btn{flex:1 1 100%;text-align:center;font-size:1rem;padding:15px 24px;margin-top:0;}
+    .chip,.impact-card .label{font-size:0.8rem;}
+
+    .project-card .body{padding:22px 20px 26px;}
+    .project-card h3{font-size:1.25rem;}
+    .proj-desc,.proj-features{font-size:1rem;}
+    .impact-card{padding:28px 22px;}
+    .beyond-card .thumb{aspect-ratio:4/3;}
+
+    .reveal{filter:none;transform:translateY(28px);}
+  }
+  @media(max-width:400px){ .hero h1{min-height:2.1em;} } /* stops the typing animation from shifting the layout when the name wraps */
+  @media(hover:none){
+    .project-card:hover,.beyond-card:hover{transform:none;}
+    .project-card:hover::before,.impact-card:hover::before{opacity:0;}
+  }
 </style>
 </head>
 <body>
@@ -777,7 +807,7 @@
           <a class="readbook-btn" href="impact-flipbook.html">Read 'Triangle Squad' ↗</a>
         </div>
       </div>
-      <div class="hero-portrait"><img class="portrait-img" src="headshot.jpg" alt="Kashvi Ruparelia"></div>
+      <div class="hero-portrait"><img class="portrait-img" src="headshot.jpg" alt="Kashvi Ruparelia" fetchpriority="high"></div>
     </div>
   </section>
 
@@ -786,7 +816,7 @@
     <div class="section-head reveal"><span class="num">01</span><h2>Research Projects</h2></div>
     <div class="project-grid">
       <div class="project-card reveal">
-        <div class="thumb"><img class="thumb-img" src="project-wearable.png" alt="Kashvi wearing the AI-powered assistive wearable helmet prototype"></div>
+        <div class="thumb"><img class="thumb-img" src="project-wearable.png" alt="Kashvi wearing the AI-powered assistive wearable helmet prototype" loading="lazy" decoding="async"></div>
         <div class="body">
           <h3>AI-Powered Assistive Wearable for the Visually Impaired</h3>
           <p class="proj-desc">A low-cost, Raspberry Pi–based wearable that combines object detection, depth estimation, OCR, and multimodal feedback to support navigation and reading for visually impaired individuals in unstructured environments.</p>
@@ -799,7 +829,7 @@
         </div>
       </div>
       <div class="project-card reveal">
-        <div class="thumb"><img class="thumb-img" src="project-eeg.png" alt="Kashvi wearing a single-channel EEG wearable connected to a microcontroller"></div>
+        <div class="thumb"><img class="thumb-img" src="project-eeg.png" alt="Kashvi wearing a single-channel EEG wearable connected to a microcontroller" loading="lazy" decoding="async"></div>
         <div class="body">
           <h3>Low-Cost Wearable EEG System for Real-Time Cognitive State Classification</h3>
           <p class="proj-desc"><strong>-&gt; </strong>A sub-$35 wearable EEG system capturing raw cognitive signals at 80–100 Hz, cutting hardware costs by over 94% compared to standard commercial-grade devices.</p>
@@ -811,7 +841,7 @@
         </div>
       </div>
       <div class="project-card reveal">
-        <div class="thumb"><img class="thumb-img" src="nyas-logo.png" alt="The New York Academy of Sciences logo"></div>
+        <div class="thumb"><img class="thumb-img" src="nyas-logo.png" alt="The New York Academy of Sciences logo" loading="lazy" decoding="async"></div>
         <div class="body">
           <h3>BIPV &amp; Floating Solar Solution for Scalable Energy Infrastructure</h3>
           <p class="proj-desc">Selected as a Student Researcher for the New York Academy of Sciences — Junior Academy, a highly competitive global program with roughly a 10% acceptance rate.</p>
@@ -822,7 +852,7 @@
         </div>
       </div>
       <div class="project-card reveal">
-        <div class="thumb"><img class="thumb-img" src="mri-scan.png" alt="MRI scan with tumor segmentation overlay"></div>
+        <div class="thumb"><img class="thumb-img" src="mri-scan.png" alt="MRI scan with tumor segmentation overlay" loading="lazy" decoding="async"></div>
         <div class="body">
           <h3>Anatomically-Guided Attention for False Positive Reduction in Brain Tumor Segmentation</h3>
           <p class="proj-desc">Developed an anatomically guided 2D U-Net with prior-informed attention for brain tumor segmentation (glioma, meningioma, pituitary) using the BRISC MRI dataset in PyTorch, achieving a Dice score of 0.709 and HD95 of 36.5 px. Engineered a complete training and evaluation pipeline incorporating class-imbalance-aware loss functions, 3-fold cross-validation, geometric data augmentation, and multiple segmentation metrics.</p>
@@ -898,7 +928,7 @@
     <div class="section-head reveal"><span class="num">04</span><h2>Beyond Academics</h2></div>
     <div class="beyond-grid">
       <div class="beyond-card reveal">
-        <div class="thumb"><img class="thumb-img" src="beyond-sports.png" alt="Kashvi playing in a national-level soccer match"></div>
+        <div class="thumb"><img class="thumb-img" src="beyond-sports.png" alt="Kashvi playing in a national-level soccer match" loading="lazy" decoding="async"></div>
         <h3 style="text-align:center;">Sports &amp; Athletics</h3>
         <ul class="beyond-list">
           <li>3x National Soccer Player — selected 3 consecutive years to represent Gujarat-Rajasthan (NorthWest Region) at the CISCE National Games, ranked <strong>2nd nationwide (2024)</strong></li>
@@ -907,7 +937,7 @@
         <div class="cap sports-list" style="text-align:center;">Football · Volleyball · Table Tennis · Lawn Tennis · Javelin Throw</div>
       </div>
       <div class="beyond-card reveal">
-        <div class="thumb"><img class="thumb-img" src="beyond-music.png" alt="Kashvi playing the bansuri flute outdoors"></div>
+        <div class="thumb"><img class="thumb-img" src="beyond-music.png" alt="Kashvi playing the bansuri flute outdoors" loading="lazy" decoding="async"></div>
         <h3 style="text-align:center;">Music</h3>
         <p class="proj-desc" style="text-align:center;">Multi-Instrumentalist</p>
         <ul class="beyond-list">
@@ -918,7 +948,7 @@
         <div class="cap sports-list" style="text-align:center;">Exploring the harmony between traditional and contemporary music through diverse instruments.</div>
       </div>
       <div class="beyond-card reveal">
-        <div class="thumb"><img class="thumb-img" src="beyond-robotics.png" alt="Kashvi working on a robotic arm project"></div>
+        <div class="thumb"><img class="thumb-img" src="beyond-robotics.png" alt="Kashvi working on a robotic arm project" loading="lazy" decoding="async"></div>
         <h3 style="text-align:center;">Cybersecurity and Robotics</h3>
         <ul class="beyond-list">
           <li><span>Core cybersecurity and SOC intern at <strong>DRONA CYBER SOLUTIONS</strong></span></li>
@@ -952,9 +982,11 @@
   // ---------- theme toggle ----------
   const themeToggle = document.getElementById('themeToggle');
   const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   function setThemeAttr(theme){
     if(theme === 'light'){ root.setAttribute('data-theme','light'); }
     else{ root.removeAttribute('data-theme'); }
+    if(themeMeta){ themeMeta.setAttribute('content', theme === 'light' ? '#ffffff' : '#1d1f24'); }
   }
   let savedTheme = 'light';
   try{ savedTheme = localStorage.getItem('theme') || 'light'; }catch(e){}
@@ -1115,7 +1147,11 @@
     gridCanvas.style.height = window.innerHeight+'px';
     drawGrid();
   }
-  window.addEventListener('resize', resizeGrid);
+  // only redraw when the width changes (mobile URL bar collapsing fires resize on scroll)
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', ()=>{
+    if(window.innerWidth !== lastW){ lastW = window.innerWidth; resizeGrid(); }
+  });
   resizeGrid();
 
   // ---------- headshot click ripples ----------

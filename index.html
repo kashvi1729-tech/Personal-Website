@@ -104,8 +104,8 @@
   /* background grid canvas */
   #gridCanvas{
     position:fixed;
-    inset:0;
-    width:100%;height:100%;
+    top:0;left:0;
+    width:100%;height:100vh;height:100lvh;
     pointer-events:none;
     z-index:0;
     mask-image:radial-gradient(ellipse 130% 110% at 50% 38%, black 55%, transparent 100%);
@@ -155,11 +155,19 @@
     z-index:20;
     border-radius:999px;
     border:1px solid var(--hairline);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
     background:rgba(var(--void-rgb),0.62);
     box-shadow:0 10px 30px rgba(0,0,0,0.22);
     transition:background-color .4s ease, border-color .3s ease;
+  }
+  header.top::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    border-radius:inherit;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    pointer-events:none;
   }
   @media(max-width:760px){ header.top{top:14px;left:16px;right:16px;padding:12px 20px;} }
 
@@ -279,10 +287,11 @@
       gap:0;
       padding:110px 32px 40px;
       transform:translateX(100%);
-      transition:transform .35s cubic-bezier(.16,.84,.44,1);
+      visibility:hidden;
+      transition:transform .35s cubic-bezier(.16,.84,.44,1), visibility 0s linear .35s;
       z-index:30;
     }
-    header.top nav.open{transform:translateX(0);}
+    header.top nav.open{transform:translateX(0);visibility:visible;transition-delay:0s;}
     header.top nav a{
       width:100%;
       padding:16px 0;
@@ -735,6 +744,8 @@
   /* ---------- mobile refinements ---------- */
   html{-webkit-tap-highlight-color:transparent;}
   @media(max-width:760px){
+    html{scrollbar-width:none;-ms-overflow-style:none;}
+    html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0;}
     section{padding:76px 0;}
     .section-head{margin-bottom:36px;}
     .section-head .num{font-size:4rem;}
@@ -1141,16 +1152,14 @@
   }
 
   function resizeGrid(){
-    gw = gridCanvas.width = window.innerWidth * devicePixelRatio;
-    gh = gridCanvas.height = window.innerHeight * devicePixelRatio;
-    gridCanvas.style.width = window.innerWidth+'px';
-    gridCanvas.style.height = window.innerHeight+'px';
+    gw = gridCanvas.width = Math.round(gridCanvas.clientWidth * devicePixelRatio);
+    gh = gridCanvas.height = Math.round(gridCanvas.clientHeight * devicePixelRatio);
     drawGrid();
   }
   // only redraw when the width changes (mobile URL bar collapsing fires resize on scroll)
-  let lastW = window.innerWidth;
+  let lastW = gridCanvas.clientWidth;
   window.addEventListener('resize', ()=>{
-    if(window.innerWidth !== lastW){ lastW = window.innerWidth; resizeGrid(); }
+    if(gridCanvas.clientWidth !== lastW){ lastW = gridCanvas.clientWidth; resizeGrid(); }
   });
   resizeGrid();
 
